@@ -124,18 +124,29 @@
     border-radius: 8px;
     padding: 12px;
     display: flex;
-    align-items: flex-start;
+    align-items: flex-start; /* Чтобы кнопка удаления была вверху, если текст длинный */
     justify-content: space-between;
     gap: 8px;
     font-size: 14px;
   }
   .note-content {
     flex: 1;
+    line-height: 1.5;
     word-break: break-word;
-    line-height: 1.4;
   }
+  
+  /* Стили для элементов внутри записи */
   .note-date { color: var(--accent); font-weight: 600; }
-  .note-sep { color: var(--muted); margin: 0 4px; font-size: 12px; }
+  .note-sep { color: var(--muted); margin: 0 6px; font-size: 12px; }
+  
+  /* Примечание выводится с новой строки и серым цветом */
+  .note-desc {
+    display: block;         /* Переносит на новую строку */
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+    white-space: pre-wrap;  /* Сохраняет переносы строк, если вы их делали при вводе */
+  }
   
   .btn-del {
     background: none;
@@ -145,6 +156,7 @@
     padding: 0 4px;
     cursor: pointer;
     line-height: 1;
+    flex-shrink: 0;
   }
   .empty-state {
     text-align: center;
@@ -257,22 +269,28 @@
       return;
     }
 
-    const sorted = [...notes].sort((a, b) => b.id - a.id);
+    // Сортировка по дате (сначала новые)
+    const sorted = [...notes].sort((a, b) => {
+      if (a.date !== b.date) return b.date.localeCompare(a.date);
+      return b.id - a.id;
+    });
 
     list.innerHTML = sorted.map(n => {
       const dateStr = formatDate(n.date);
       const sectionStr = n.section ? `Секция ${n.section}` : '';
       const kpStr = n.kp ? `<b>${esc(n.kp)}</b>` : '';
       const workStr = n.work ? esc(n.work) : '';
-      const noteStr = n.note ? esc(n.note) : '';
+      const noteStr = n.note ? `<span class="note-desc">${esc(n.note)}</span>` : '';
 
-      const parts = [dateStr, sectionStr, kpStr, workStr, noteStr].filter(Boolean);
-      const fullString = parts.join(' <span class="note-sep">|</span> ');
+      // Собираем основную строку (без примечания)
+      const mainParts = [dateStr, sectionStr, kpStr, workStr].filter(Boolean);
+      const mainString = mainParts.join(' <span class="note-sep">|</span> ');
 
       return `
         <div class="note-row">
           <div class="note-content">
-            ${fullString}
+            ${mainString}
+            ${noteStr}
           </div>
           <button class="btn-del" data-id="${n.id}">×</button>
         </div>
@@ -298,16 +316,11 @@
       return;
     }
 
-    const newNote = {
+    notes.push({
       id: Date.now(),
-      date: date,
-      section: section,
-      kp: kp,
-      work: work,
-      note: note
-    };
-
-    notes.push(newNote);
+      date: date, section: section, kp: kp, work: work, note: note
+    });
+    
     saveNotes();
     render();
 
