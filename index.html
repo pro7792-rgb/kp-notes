@@ -48,58 +48,53 @@
     align-items: center;
     flex-shrink: 0;
   }
-  h1 { font-size: 22px; margin: 0; font-weight: 700; }
-  .status { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; }
+  .status { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
   .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
 
-  /* ВЕРХНИЙ БЛОК (Форма) */
+  /* ВЕРХНИЙ БЛОК (Форма) - Маленький и компактный */
   .top-half {
-    padding: 0 12px 10px 12px;
-    flex-shrink: 0; /* Блок не сжимается, занимает ровно столько, сколько нужно */
+    padding: 0 12px 8px 12px;
+    flex-shrink: 0; 
   }
   
   .form-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
+    border-radius: 10px;
+    padding: 10px 12px;
   }
   
   .form-title {
-    font-size: 12px;
-    text-transform: uppercase;
-    color: var(--muted);
-    letter-spacing: 0.5px;
-    margin-bottom: 10px;
-    font-weight: 600;
+    display: none; /* Убираем заголовок, чтобы сэкономить место */
   }
+  
   .row {
     display: flex;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 8px;
+    margin-bottom: 8px;
   }
   .row > div { flex: 1; }
   
   label {
     display: block;
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     font-weight: 600;
   }
   
+  /* Компактные поля ввода */
   input, select, textarea {
     width: 100%;
-    padding: 10px 10px; 
+    padding: 6px 8px;
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 6px;
     color: var(--text);
-    font-size: 15px;
+    font-size: 14px;
     font-family: inherit;
     -webkit-appearance: none;
     appearance: none;
@@ -107,31 +102,28 @@
   select {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
     background-repeat: no-repeat;
-    background-position: right 10px center;
-    padding-right: 30px;
+    background-position: right 8px center;
+    padding-right: 24px;
   }
-  textarea { 
-    resize: none; 
-    min-height: 60px;
-  }
+  textarea { resize: none; min-height: 32px; height: 32px; line-height: 1.2; }
   
   .btn-add {
     width: 100%;
-    padding: 14px;
+    padding: 8px;
     background: var(--accent);
     color: #000;
     border: none;
-    border-radius: 8px;
-    font-size: 16px;
+    border-radius: 6px;
+    font-size: 14px;
     font-weight: 700;
-    margin-top: 6px;
+    margin-top: 2px;
     cursor: pointer;
   }
   .btn-add:active { background: var(--accent-hover); }
 
-  /* НИЖНИЙ БЛОК (Записи) */
+  /* НИЖНИЙ БЛОК (Записи) - Занимает ВСЁ оставшееся место (около 70%) */
   .bottom-half {
-    flex: 1; /* Занимает всё оставшееся место до низа экрана */
+    flex: 1; 
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -143,7 +135,7 @@
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-weight: 600;
     flex-shrink: 0;
   }
@@ -152,7 +144,7 @@
     display: flex;
     flex-direction: column;
     gap: 6px;
-    overflow-y: auto; /* Прокручивается только список */
+    overflow-y: auto;
     padding-bottom: 20px;
   }
   
@@ -160,12 +152,12 @@
     background: var(--surface);
     border: 1px dashed var(--border);
     border-radius: 8px;
-    padding: 10px;
+    padding: 8px 10px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
-    font-size: 14px;
+    font-size: 13px;
   }
   .note-content {
     flex: 1;
@@ -174,13 +166,13 @@
   }
   
   .note-date { color: var(--accent); font-weight: 600; }
-  .note-sep { color: var(--muted); margin: 0 6px; font-size: 12px; }
+  .note-sep { color: var(--muted); margin: 0 4px; font-size: 11px; }
   
   .note-desc {
     display: block;
     color: var(--muted);
-    font-size: 13px;
-    margin-top: 4px;
+    font-size: 12px;
+    margin-top: 2px;
     white-space: pre-wrap;
   }
   
@@ -188,8 +180,8 @@
     background: none;
     border: none;
     color: var(--danger);
-    font-size: 20px;
-    padding: 0 4px;
+    font-size: 18px;
+    padding: 0 2px;
     cursor: pointer;
     line-height: 1;
     flex-shrink: 0;
@@ -197,7 +189,7 @@
   .empty-state {
     text-align: center;
     color: var(--muted);
-    padding: 15px;
+    padding: 20px;
     border: 1px dashed var(--border);
     border-radius: 8px;
     font-size: 13px;
@@ -211,10 +203,9 @@
   <div class="status"><div class="status-dot"></div>Сохранено</div>
 </header>
 
-<!-- ВЕРХНЯЯ ЧАСТЬ (Форма) -->
+<!-- ВЕРХНИЙ БЛОК (Форма) -->
 <div class="top-half">
   <div class="form-card">
-    <div class="form-title">Новая запись</div>
     
     <div class="row">
       <div>
@@ -258,7 +249,7 @@
     <div class="row">
       <div>
         <label>Примечание</label>
-        <textarea id="inputNote" placeholder="Введите примечание"></textarea>
+        <textarea id="inputNote" placeholder="Комментарий..."></textarea>
       </div>
     </div>
 
@@ -266,7 +257,7 @@
   </div>
 </div>
 
-<!-- НИЖНЯЯ ЧАСТЬ (Записи) -->
+<!-- НИЖНИЙ БЛОК (Записи) -->
 <div class="bottom-half">
   <div class="notes-header">Записи</div>
   <div class="notes-list" id="notesList"></div>
@@ -278,7 +269,6 @@
   const STORAGE_KEY = 'kp_journal_v2';
   let notes = [];
 
-  // Установка сегодняшней даты
   const today = new Date();
   const yyyy = today.getFullYear();
   const mm = String(today.getMonth() + 1).padStart(2, '0');
