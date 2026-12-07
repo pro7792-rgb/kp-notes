@@ -40,93 +40,101 @@
     font-size: 16px;
   }
 
-  /* Шапка - минимальная */
+  /* Шапка */
   .app-header {
-    padding: 2px 12px 2px 12px;
+    padding: 0 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-shrink: 0;
+    height: 24px;
   }
-  h1 { font-size: 16px; margin: 0; font-weight: 700; }
-  .status { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); }
-  .status-dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
+  h1 { font-size: 14px; margin: 0; font-weight: 700; }
+  .status { display: flex; align-items: center; gap: 3px; font-size: 9px; color: var(--muted); }
+  .status-dot { width: 4px; height: 4px; background: var(--accent); border-radius: 50%; }
 
-  /* ВЕРХНИЙ БЛОК (Форма) - Тонкий и компактный */
+  /* ВЕРХНИЙ БЛОК (Форма) - Экстремально тонкий */
   .top-half {
-    padding: 0 8px 4px 8px;
+    padding: 2px 6px 2px 6px;
     flex-shrink: 0; 
   }
   
   .form-card {
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 6px;
-    padding: 6px;
+    border-radius: 4px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px; /* Расстояние между строками */
   }
   
   .row {
     display: flex;
     gap: 4px;
-    margin-bottom: 4px;
   }
   .row > div { flex: 1; }
   
-  label {
-    display: block;
-    font-size: 8px;
-    text-transform: uppercase;
-    color: var(--muted);
-    margin-bottom: 1px;
-    font-weight: 600;
-  }
-  
-  /* Очень тонкие поля ввода */
+  /* Поля ввода в виде тонких полосок */
   input, select, textarea {
     width: 100%;
     padding: 2px 4px;
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 4px;
+    border-radius: 3px;
     color: var(--text);
-    font-size: 12px;
+    font-size: 11px; /* Мелкий шрифт */
     font-family: inherit;
+    height: 20px; /* Жесткая высота */
     -webkit-appearance: none;
     appearance: none;
   }
+  
+  /* Специфичные настройки для выпадающих списков и даты */
   select {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
     background-repeat: no-repeat;
     background-position: right 4px center;
-    padding-right: 16px;
+    padding-right: 14px;
   }
-  textarea { resize: none; min-height: 20px; height: 20px; }
+  input[type="date"] {
+    padding: 0 4px; /* Убираем лишние отступы для даты */
+    font-size: 11px;
+    min-height: 20px;
+  }
+  
+  textarea { 
+    resize: none; 
+    height: 20px; 
+    line-height: 1.2;
+  }
   
   .btn-add {
     width: 100%;
-    padding: 4px;
+    height: 22px;
+    padding: 0;
     background: var(--accent);
     color: #000;
     border: none;
-    border-radius: 4px;
-    font-size: 12px;
+    border-radius: 3px;
+    font-size: 11px;
     font-weight: 700;
-    margin-top: 2px;
     cursor: pointer;
+    margin-top: 1px;
   }
   .btn-add:active { background: var(--accent-hover); }
 
-  /* НИЖНИЙ БЛОК (Записи) - Огромный */
+  /* НИЖНИЙ БЛОК (Записи) - Максимум места */
   .bottom-half {
     flex: 1; 
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border-top: 1px solid var(--border);
-    padding: 4px 8px 0 8px;
+    padding: 2px 6px 0 6px;
   }
   .notes-header {
-    font-size: 9px;
+    font-size: 8px;
     text-transform: uppercase;
     color: var(--muted);
     margin-bottom: 2px;
@@ -137,7 +145,7 @@
   .notes-list {
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: 3px;
     overflow-y: auto;
     padding-bottom: 20px;
   }
@@ -145,13 +153,13 @@
   .note-row {
     background: var(--surface);
     border: 1px dashed var(--border);
-    border-radius: 6px;
-    padding: 6px 8px;
+    border-radius: 4px;
+    padding: 4px 6px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
-    gap: 6px;
-    font-size: 12px;
+    gap: 4px;
+    font-size: 11px;
   }
   .note-content {
     flex: 1;
@@ -160,13 +168,13 @@
   }
   
   .note-date { color: var(--accent); font-weight: 600; }
-  .note-sep { color: var(--muted); margin: 0 3px; font-size: 10px; }
+  .note-sep { color: var(--muted); margin: 0 2px; font-size: 9px; }
   
   .note-desc {
     display: block;
     color: var(--muted);
-    font-size: 11px;
-    margin-top: 2px;
+    font-size: 10px;
+    margin-top: 1px;
     white-space: pre-wrap;
   }
   
@@ -174,7 +182,7 @@
     background: none;
     border: none;
     color: var(--danger);
-    font-size: 16px;
+    font-size: 14px;
     padding: 0;
     cursor: pointer;
     line-height: 1;
@@ -185,8 +193,8 @@
     color: var(--muted);
     padding: 10px;
     border: 1px dashed var(--border);
-    border-radius: 6px;
-    font-size: 12px;
+    border-radius: 4px;
+    font-size: 11px;
   }
 </style>
 </head>
@@ -200,15 +208,15 @@
 <!-- ВЕРХНИЙ БЛОК (Форма) -->
 <div class="top-half">
   <div class="form-card">
+    
+    <!-- Дата и Секция в одну строку -->
     <div class="row">
       <div>
-        <label>Дата</label>
         <input type="date" id="inputDate">
       </div>
       <div>
-        <label>Секция</label>
         <select id="inputSection">
-          <option value="">Не выбрано</option>
+          <option value="">Секция (не выбрано)</option>
           <option value="1">1</option>
           <option value="2">2</option>
           <option value="3">3</option>
@@ -216,18 +224,18 @@
       </div>
     </div>
 
+    <!-- КП -->
     <div class="row">
       <div>
-        <label>Название КП</label>
-        <input type="text" id="inputKp" placeholder="Введите КП" autocomplete="off">
+        <input type="text" id="inputKp" placeholder="Название КП" autocomplete="off">
       </div>
     </div>
 
+    <!-- Вид работ -->
     <div class="row">
       <div>
-        <label>Вид работ</label>
         <select id="inputWork">
-          <option value="">Не выбрано</option>
+          <option value="">Вид работ (не выбрано)</option>
           <option>Утилизация ОБ</option>
           <option>Комиссия по передаче КП БП-ЦДНГ</option>
           <option>Комиссия по передаче ШН УОБ-БП</option>
@@ -239,9 +247,9 @@
       </div>
     </div>
 
+    <!-- Примечание -->
     <div class="row">
       <div>
-        <label>Примечание</label>
         <textarea id="inputNote" placeholder="Примечание..."></textarea>
       </div>
     </div>
@@ -302,7 +310,7 @@
 
     list.innerHTML = sorted.map(n => {
       const dateStr = formatDate(n.date);
-      const sectionStr = n.section ? `Секция ${n.section}` : '';
+      const sectionStr = n.section ? `С${n.section}` : ''; // Сократили "Секция" до "С"
       const kpStr = n.kp ? `<b>${esc(n.kp)}</b>` : '';
       const workStr = n.work ? esc(n.work) : '';
       const noteStr = n.note ? `<span class="note-desc">${esc(n.note)}</span>` : '';
@@ -348,6 +356,7 @@
     saveNotes();
     render();
 
+    // Очистка полей
     document.getElementById('inputKp').value = '';
     document.getElementById('inputWork').value = '';
     document.getElementById('inputNote').value = '';
