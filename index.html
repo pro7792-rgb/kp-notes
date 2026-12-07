@@ -35,6 +35,7 @@
     color: var(--text);
     display: flex;
     flex-direction: column;
+    /* Учитываем вырез экрана */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     font-size: 16px;
@@ -42,7 +43,8 @@
 
   /* Шапка */
   .app-header {
-    padding: 12px 12px 8px 12px;
+    /* УВЕЛИЧИЛИ ОТСТУП СВЕРХУ, чтобы не наезжало на часы */
+    padding: 24px 12px 10px 12px; 
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -57,11 +59,10 @@
     padding: 0 8px 8px 8px;
     flex-shrink: 0; 
     transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
-    max-height: 500px; /* Достаточно для формы */
+    max-height: 500px; 
     overflow: hidden;
   }
   
-  /* Класс, который скрывает форму */
   .top-half.hidden {
     max-height: 0;
     opacity: 0;
@@ -149,20 +150,18 @@
     font-weight: 600;
   }
   
-  /* Кнопка "Добавить новую запись" в свернутом режиме */
   .btn-show-form {
     background: var(--accent);
     color: #000;
     border: none;
-    padding: 4px 10px;
+    padding: 6px 12px;
     border-radius: 6px;
     font-size: 12px;
     font-weight: 700;
     cursor: pointer;
-    display: none; /* Скрыта по умолчанию */
+    display: none; 
   }
   
-  /* Показываем кнопку только когда форма скрыта */
   body.form-hidden .btn-show-form {
     display: block;
   }
@@ -185,7 +184,7 @@
     justify-content: space-between;
     gap: 6px;
     font-size: 13px;
-    cursor: pointer; /* Указываем, что на запись можно нажать */
+    cursor: pointer;
     transition: background 0.2s;
   }
   .note-row:active {
@@ -287,7 +286,6 @@
 <div class="bottom-half">
   <div class="notes-header-row">
     <div class="notes-header">Записи</div>
-    <!-- Кнопка "Новая запись", которая появляется при скрытой форме -->
     <button class="btn-show-form" id="showFormBtn">+ Новая запись</button>
   </div>
   <div class="notes-list" id="notesList"></div>
@@ -365,30 +363,24 @@
     });
   }
 
-  // --- ФУНКЦИИ СКРЫТИЯ / ПОКАЗА ФОРМЫ ---
-  
+  // --- СКРЫТИЕ / ПОКАЗ ФОРМЫ ---
   const topHalf = document.getElementById('topHalf');
   const showFormBtn = document.getElementById('showFormBtn');
 
-  // Скрыть форму
   function hideForm() {
     topHalf.classList.add('hidden');
     document.body.classList.add('form-hidden');
   }
 
-  // Показать форму
   function showForm() {
     topHalf.classList.remove('hidden');
     document.body.classList.remove('form-hidden');
-    // Прокручиваем страницу в самый верх, чтобы форма была видна
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Нажатие на кнопку "Новая запись" в списке
   showFormBtn.addEventListener('click', showForm);
 
-  // --- ЛОГИКА ДОБАВЛЕНИЯ ЗАПИСИ ---
-
+  // --- ДОБАВЛЕНИЕ ЗАПИСИ ---
   document.getElementById('addBtn').addEventListener('click', function() {
     const date = document.getElementById('inputDate').value;
     const section = document.getElementById('inputSection').value;
@@ -409,23 +401,16 @@
     saveNotes();
     render();
 
-    // Очистка полей
     document.getElementById('inputKp').value = '';
     document.getElementById('inputWork').value = '';
     document.getElementById('inputNote').value = '';
     document.getElementById('inputSection').value = '';
-    
-    // После добавления можно скрыть форму, если хотите (раскомментируйте строку ниже)
-    // hideForm(); 
   });
 
-  // Обработка кликов по списку (удаление или скрытие формы)
+  // --- СПИСОК ЗАПИСЕЙ ---
   document.getElementById('notesList').addEventListener('click', function(e) {
-    // Если нажали на крестик - удаляем
     if (e.target.classList.contains('btn-del')) {
-      // Останавливаем всплытие, чтобы не срабатывало скрытие формы
       e.stopPropagation(); 
-      
       const id = Number(e.target.getAttribute('data-id'));
       if (confirm('Удалить эту запись?')) {
         notes = notes.filter(n => n.id !== id);
@@ -435,7 +420,6 @@
       return;
     }
 
-    // Если нажали на саму запись (не на крестик) - скрываем форму
     const row = e.target.closest('.note-row');
     if (row) {
       hideForm();
