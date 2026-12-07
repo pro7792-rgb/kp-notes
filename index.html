@@ -21,30 +21,56 @@
     --danger: #f87171;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden; /* Запрещаем прокрутку всей страницы */
+  }
+  
   body {
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
     background: var(--bg);
     color: var(--text);
-    margin: 0;
+    display: flex;
+    flex-direction: column;
     padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
     font-size: 16px;
   }
-  header {
-    padding: 20px 0 10px;
+
+  /* Шапка */
+  .app-header {
+    padding: 15px 0 10px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-shrink: 0;
   }
-  h1 { font-size: 24px; margin: 0; font-weight: 700; }
+  h1 { font-size: 22px; margin: 0; font-weight: 700; }
   .status { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
   .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
 
+  /* Контейнер для двух половин */
+  .split-container {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 10px;
+    overflow: hidden; /* Скрываем общую прокрутку */
+  }
+
+  /* Верхняя половина (Форма) */
+  .top-half {
+    flex: 1; /* Занимает половину */
+    overflow-y: auto;
+    padding-bottom: 10px;
+  }
   .form-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
     padding: 16px;
-    margin-bottom: 24px;
   }
   .form-title {
     font-size: 12px;
@@ -57,7 +83,7 @@
   .row {
     display: flex;
     gap: 12px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .row > div { flex: 1; }
   
@@ -88,7 +114,7 @@
     background-position: right 10px center;
     padding-right: 30px;
   }
-  textarea { resize: vertical; min-height: 60px; }
+  textarea { resize: none; min-height: 60px; }
   
   .btn-add {
     width: 100%;
@@ -99,32 +125,46 @@
     border-radius: 6px;
     font-size: 16px;
     font-weight: 700;
-    margin-top: 8px;
+    margin-top: 4px;
     cursor: pointer;
   }
   .btn-add:active { background: var(--accent-hover); }
 
+  /* Нижняя половина (Записи) */
+  .bottom-half {
+    flex: 1; /* Занимает половину */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    padding-top: 15px;
+  }
   .notes-header {
     font-size: 12px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     font-weight: 600;
+    flex-shrink: 0;
   }
   
+  /* Список записей со своей прокруткой */
   .notes-list {
     display: flex;
     flex-direction: column;
     gap: 8px;
+    overflow-y: auto;
+    padding-bottom: 20px;
   }
+  
   .note-row {
     background: var(--surface);
     border: 1px dashed var(--border);
     border-radius: 8px;
     padding: 12px;
     display: flex;
-    align-items: flex-start; /* Чтобы кнопка удаления была вверху, если текст длинный */
+    align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
     font-size: 14px;
@@ -135,17 +175,15 @@
     word-break: break-word;
   }
   
-  /* Стили для элементов внутри записи */
   .note-date { color: var(--accent); font-weight: 600; }
   .note-sep { color: var(--muted); margin: 0 6px; font-size: 12px; }
   
-  /* Примечание выводится с новой строки и серым цветом */
   .note-desc {
-    display: block;         /* Переносит на новую строку */
+    display: block;
     color: var(--muted);
     font-size: 13px;
     margin-top: 4px;
-    white-space: pre-wrap;  /* Сохраняет переносы строк, если вы их делали при вводе */
+    white-space: pre-wrap;
   }
   
   .btn-del {
@@ -170,65 +208,75 @@
 </head>
 <body>
 
-<header>
+<header class="app-header">
   <h1>Журнал работ</h1>
   <div class="status"><div class="status-dot"></div>Сохранено</div>
 </header>
 
-<div class="form-card">
-  <div class="form-title">Новая запись</div>
+<div class="split-container">
   
-  <div class="row">
-    <div>
-      <label>Дата</label>
-      <input type="date" id="inputDate">
-    </div>
-    <div>
-      <label>Секция</label>
-      <select id="inputSection">
-        <option value="">Не выбрано</option>
-        <option value="1">1</option>
-        <option value="2">2</option>
-        <option value="3">3</option>
-      </select>
+  <!-- ВЕРХНЯЯ ПОЛОВИНА: Форма -->
+  <div class="top-half">
+    <div class="form-card">
+      <div class="form-title">Новая запись</div>
+      
+      <div class="row">
+        <div>
+          <label>Дата</label>
+          <input type="date" id="inputDate">
+        </div>
+        <div>
+          <label>Секция</label>
+          <select id="inputSection">
+            <option value="">Не выбрано</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Название КП</label>
+          <input type="text" id="inputKp" placeholder="Введите КП" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Вид работ</label>
+          <select id="inputWork">
+            <option value="">Не выбрано</option>
+            <option>Утилизация ОБ</option>
+            <option>Комиссия по передаче КП БП-ЦДНГ</option>
+            <option>Комиссия по передаче ШН УОБ-БП</option>
+            <option>Маркшейдерская съёмка</option>
+            <option>Контроль качества ВП</option>
+            <option>Выезд по нарушениям</option>
+            <option>Иное</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <div>
+          <label>Примечание</label>
+          <textarea id="inputNote" placeholder="Введите примечание"></textarea>
+        </div>
+      </div>
+
+      <button class="btn-add" id="addBtn">Добавить</button>
     </div>
   </div>
 
-  <div class="row">
-    <div>
-      <label>Название КП</label>
-      <input type="text" id="inputKp" placeholder="Введите КП" autocomplete="off">
-    </div>
+  <!-- НИЖНЯЯ ПОЛОВИНА: Записи -->
+  <div class="bottom-half">
+    <div class="notes-header">Записи</div>
+    <div class="notes-list" id="notesList"></div>
   </div>
 
-  <div class="row">
-    <div>
-      <label>Вид работ</label>
-      <select id="inputWork">
-        <option value="">Не выбрано</option>
-        <option>Утилизация ОБ</option>
-        <option>Комиссия по передаче КП БП-ЦДНГ</option>
-        <option>Комиссия по передаче ШН УОБ-БП</option>
-        <option>Маркшейдерская съёмка</option>
-        <option>Контроль качества ВП</option>
-        <option>Выезд по нарушениям</option>
-        <option>Иное</option>
-      </select>
-    </div>
-  </div>
-
-  <div class="row">
-    <div>
-      <label>Примечание</label>
-      <textarea id="inputNote" placeholder="Введите примечание"></textarea>
-    </div>
-  </div>
-
-  <button class="btn-add" id="addBtn">Добавить</button>
 </div>
-
-<div class="notes-header">Записи</div>
-<div class="notes-list" id="notesList"></div>
 
 <script>
 (function() {
@@ -265,11 +313,10 @@
   function render() {
     const list = document.getElementById('notesList');
     if (notes.length === 0) {
-      list.innerHTML = `<div class="empty-state">Записей пока нет. Заполните форму выше и нажмите «Добавить».</div>`;
+      list.innerHTML = `<div class="empty-state">Записей пока нет.</div>`;
       return;
     }
 
-    // Сортировка по дате (сначала новые)
     const sorted = [...notes].sort((a, b) => {
       if (a.date !== b.date) return b.date.localeCompare(a.date);
       return b.id - a.id;
@@ -282,7 +329,6 @@
       const workStr = n.work ? esc(n.work) : '';
       const noteStr = n.note ? `<span class="note-desc">${esc(n.note)}</span>` : '';
 
-      // Собираем основную строку (без примечания)
       const mainParts = [dateStr, sectionStr, kpStr, workStr].filter(Boolean);
       const mainString = mainParts.join(' <span class="note-sep">|</span> ');
 
