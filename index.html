@@ -42,13 +42,13 @@
 
   /* Шапка */
   .app-header {
-    padding: 8px 12px 4px 12px;
+    padding: 12px 12px 8px 12px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-shrink: 0;
   }
-  h1 { font-size: 18px; margin: 0; font-weight: 700; }
+  h1 { font-size: 20px; margin: 0; font-weight: 700; color: var(--text); }
   .status { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
   .status-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
 
@@ -56,6 +56,19 @@
   .top-half {
     padding: 0 8px 8px 8px;
     flex-shrink: 0; 
+    transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease;
+    max-height: 500px; /* Достаточно для формы */
+    overflow: hidden;
+  }
+  
+  /* Класс, который скрывает форму */
+  .top-half.hidden {
+    max-height: 0;
+    opacity: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border: none;
   }
   
   .form-card {
@@ -74,7 +87,6 @@
   }
   .row > div { flex: 1; }
   
-  /* Поля ввода - золотая середина */
   input, select, textarea {
     width: 100%;
     padding: 6px 8px;
@@ -82,7 +94,7 @@
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
-    font-size: 14px; /* Нормальный читаемый шрифт */
+    font-size: 14px;
     font-family: inherit;
     -webkit-appearance: none;
     appearance: none;
@@ -95,23 +107,17 @@
     padding-right: 24px;
   }
   
-  /* Высота полей автоматическая по тексту */
-  input, select { height: 34px; }
-  
-  textarea { 
-    resize: none; 
-    min-height: 38px; 
-    line-height: 1.3;
-  }
+  input, select { height: 36px; }
+  textarea { resize: none; min-height: 40px; line-height: 1.3; }
   
   .btn-add {
     width: 100%;
-    height: 38px;
+    height: 40px;
     background: var(--accent);
     color: #000;
     border: none;
     border-radius: 6px;
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 700;
     cursor: pointer;
     margin-top: 2px;
@@ -126,14 +132,39 @@
     overflow: hidden;
     border-top: 1px solid var(--border);
     padding: 8px 8px 0 8px;
+    transition: all 0.3s ease;
+  }
+  
+  .notes-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    flex-shrink: 0;
   }
   .notes-header {
     font-size: 11px;
     text-transform: uppercase;
     color: var(--muted);
-    margin-bottom: 6px;
     font-weight: 600;
-    flex-shrink: 0;
+  }
+  
+  /* Кнопка "Добавить новую запись" в свернутом режиме */
+  .btn-show-form {
+    background: var(--accent);
+    color: #000;
+    border: none;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: none; /* Скрыта по умолчанию */
+  }
+  
+  /* Показываем кнопку только когда форма скрыта */
+  body.form-hidden .btn-show-form {
+    display: block;
   }
   
   .notes-list {
@@ -154,6 +185,11 @@
     justify-content: space-between;
     gap: 6px;
     font-size: 13px;
+    cursor: pointer; /* Указываем, что на запись можно нажать */
+    transition: background 0.2s;
+  }
+  .note-row:active {
+    background: var(--surface-hover);
   }
   .note-content {
     flex: 1;
@@ -200,9 +236,8 @@
 </header>
 
 <!-- ВЕРХНИЙ БЛОК (Форма) -->
-<div class="top-half">
+<div class="top-half" id="topHalf">
   <div class="form-card">
-    
     <div class="row">
       <div>
         <input type="date" id="inputDate">
@@ -250,7 +285,11 @@
 
 <!-- НИЖНИЙ БЛОК (Записи) -->
 <div class="bottom-half">
-  <div class="notes-header">Записи</div>
+  <div class="notes-header-row">
+    <div class="notes-header">Записи</div>
+    <!-- Кнопка "Новая запись", которая появляется при скрытой форме -->
+    <button class="btn-show-form" id="showFormBtn">+ Новая запись</button>
+  </div>
   <div class="notes-list" id="notesList"></div>
 </div>
 
@@ -326,6 +365,30 @@
     });
   }
 
+  // --- ФУНКЦИИ СКРЫТИЯ / ПОКАЗА ФОРМЫ ---
+  
+  const topHalf = document.getElementById('topHalf');
+  const showFormBtn = document.getElementById('showFormBtn');
+
+  // Скрыть форму
+  function hideForm() {
+    topHalf.classList.add('hidden');
+    document.body.classList.add('form-hidden');
+  }
+
+  // Показать форму
+  function showForm() {
+    topHalf.classList.remove('hidden');
+    document.body.classList.remove('form-hidden');
+    // Прокручиваем страницу в самый верх, чтобы форма была видна
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Нажатие на кнопку "Новая запись" в списке
+  showFormBtn.addEventListener('click', showForm);
+
+  // --- ЛОГИКА ДОБАВЛЕНИЯ ЗАПИСИ ---
+
   document.getElementById('addBtn').addEventListener('click', function() {
     const date = document.getElementById('inputDate').value;
     const section = document.getElementById('inputSection').value;
@@ -346,20 +409,36 @@
     saveNotes();
     render();
 
+    // Очистка полей
     document.getElementById('inputKp').value = '';
     document.getElementById('inputWork').value = '';
     document.getElementById('inputNote').value = '';
     document.getElementById('inputSection').value = '';
+    
+    // После добавления можно скрыть форму, если хотите (раскомментируйте строку ниже)
+    // hideForm(); 
   });
 
+  // Обработка кликов по списку (удаление или скрытие формы)
   document.getElementById('notesList').addEventListener('click', function(e) {
+    // Если нажали на крестик - удаляем
     if (e.target.classList.contains('btn-del')) {
+      // Останавливаем всплытие, чтобы не срабатывало скрытие формы
+      e.stopPropagation(); 
+      
       const id = Number(e.target.getAttribute('data-id'));
       if (confirm('Удалить эту запись?')) {
         notes = notes.filter(n => n.id !== id);
         saveNotes();
         render();
       }
+      return;
+    }
+
+    // Если нажали на саму запись (не на крестик) - скрываем форму
+    const row = e.target.closest('.note-row');
+    if (row) {
+      hideForm();
     }
   });
 
