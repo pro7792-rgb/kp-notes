@@ -5,187 +5,195 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Заметки КП">
-<meta name="theme-color" content="#1c1c1e">
+<meta name="apple-mobile-web-app-title" content="Журнал работ">
+<meta name="theme-color" content="#18181b">
 <link rel="manifest" href="manifest.json">
-<title>Заметки КП</title>
+<title>Журнал работ</title>
 <style>
   :root {
-    --bg: #f2f2f7;
-    --card: #ffffff;
-    --text: #1c1c1e;
-    --muted: #8e8e93;
-    --accent: #007aff;
-    --border: #e5e5ea;
-    --danger: #ff3b30;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #000000;
-      --card: #1c1c1e;
-      --text: #ffffff;
-      --muted: #8e8e93;
-      --accent: #0a84ff;
-      --border: #38383a;
-    }
+    --bg: #121214;
+    --surface: #1c1c1f;
+    --border: #3f3f46;
+    --text: #e4e4e7;
+    --muted: #a1a1aa;
+    --accent: #2dd4bf;
+    --accent-hover: #14b8a6;
+    --danger: #f87171;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body { margin: 0; padding: 0; }
   body {
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif;
     background: var(--bg);
     color: var(--text);
-    padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
-    font-size: 17px;
+    margin: 0;
+    padding: env(safe-area-inset-top) 16px env(safe-area-inset-bottom) 16px;
+    font-size: 16px;
   }
   header {
-    position: sticky; top: 0; z-index: 10;
-    background: var(--bg);
-    padding: 12px 16px calc(12px + env(safe-area-inset-top)) 16px;
-    border-bottom: 0.5px solid var(--border);
+    padding: 20px 0 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  .date-bar {
-    display: flex; align-items: center; justify-content: space-between;
-    gap: 8px;
+  h1 { font-size: 24px; margin: 0; font-weight: 700; }
+  .status { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+  .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
+
+  .form-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 24px;
   }
-  .date-nav {
-    background: var(--card); border: none; color: var(--accent);
-    font-size: 24px; width: 44px; height: 44px; border-radius: 12px;
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer;
-  }
-  .date-nav:active { opacity: 0.5; }
-  .date-display {
-    flex: 1; text-align: center; font-size: 19px; font-weight: 600;
-    cursor: pointer;
-  }
-  .date-display .sub { display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; }
-  .today-btn {
-    margin-top: 8px; width: 100%; padding: 10px;
-    background: var(--card); border: none; border-radius: 12px;
-    color: var(--accent); font-size: 15px; font-weight: 500;
-  }
-  .today-btn:active { opacity: 0.5; }
-  main { padding: 16px; }
-  .card {
-    background: var(--card); border-radius: 16px; padding: 14px;
-    margin-bottom: 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.04);
+  .form-title {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    font-weight: 600;
   }
   .row {
+    display: flex;
+    gap: 12px;
     margin-bottom: 12px;
   }
-  .row:last-child { margin-bottom: 0; }
+  .row > div { flex: 1; }
+  
   label {
-    display: block; font-size: 12px; color: var(--muted);
-    text-transform: uppercase; letter-spacing: 0.3px;
-    margin-bottom: 6px; font-weight: 500;
+    display: block;
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+    font-weight: 600;
   }
   input, select, textarea {
-    width: 100%; padding: 11px 12px; font-size: 17px;
-    background: var(--bg); color: var(--text);
-    border: 1px solid var(--border); border-radius: 10px;
+    width: 100%;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 15px;
     font-family: inherit;
-    -webkit-appearance: none; appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
   }
   select {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%238e8e93' stroke-width='2' fill='none' stroke-linecap='round'/></svg>");
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
     background-repeat: no-repeat;
-    background-position: right 12px center;
-    padding-right: 32px;
+    background-position: right 10px center;
+    padding-right: 30px;
   }
-  textarea { resize: vertical; min-height: 70px; }
-  input:focus, select:focus, textarea:focus {
-    outline: none; border-color: var(--accent);
+  textarea { resize: vertical; min-height: 60px; }
+  
+  .btn-add {
+    width: 100%;
+    padding: 14px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    margin-top: 8px;
+    cursor: pointer;
   }
-  .add-btn {
-    width: 100%; padding: 16px; font-size: 17px; font-weight: 600;
-    background: var(--accent); color: #fff; border: none;
-    border-radius: 16px; margin-bottom: 16px;
+  .btn-add:active { background: var(--accent-hover); }
+
+  .notes-header {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+    margin-bottom: 12px;
+    font-weight: 600;
   }
-  .add-btn:active { opacity: 0.7; }
-  .note-head {
-    display: flex; justify-content: space-between; align-items: flex-start;
-    gap: 8px; margin-bottom: 10px;
+  
+  .notes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
   }
-  .note-title { font-size: 17px; font-weight: 600; }
-  .note-badge {
-    font-size: 12px; padding: 3px 8px; border-radius: 6px;
-    background: var(--bg); color: var(--muted);
+  .note-row {
+    background: var(--surface);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 14px;
   }
-  .note-badge.section { color: var(--accent); }
-  .note-work { font-size: 14px; color: var(--accent); margin-bottom: 6px; }
-  .note-text { font-size: 15px; color: var(--text); white-space: pre-wrap; line-height: 1.4; }
-  .note-actions { display: flex; gap: 8px; margin-top: 10px; justify-content: flex-end; }
-  .btn-text {
-    background: none; border: none; font-size: 15px; padding: 6px 10px;
-    color: var(--accent); cursor: pointer;
+  .note-content {
+    flex: 1;
+    word-break: break-word;
+    line-height: 1.4;
   }
-  .btn-text.danger { color: var(--danger); }
-  .empty {
-    text-align: center; color: var(--muted); padding: 40px 16px;
-    font-size: 15px;
+  .note-date { color: var(--accent); font-weight: 600; }
+  .note-sep { color: var(--muted); margin: 0 4px; font-size: 12px; }
+  
+  .btn-del {
+    background: none;
+    border: none;
+    color: var(--danger);
+    font-size: 22px;
+    padding: 0 4px;
+    cursor: pointer;
+    line-height: 1;
   }
-  .hidden { display: none !important; }
-  .modal-bg {
-    position: fixed; inset: 0; background: rgba(0,0,0,0.4);
-    display: flex; align-items: flex-end; z-index: 100;
+  .empty-state {
+    text-align: center;
+    color: var(--muted);
+    padding: 20px;
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    font-size: 14px;
   }
-  .modal {
-    width: 100%; background: var(--card);
-    border-radius: 16px 16px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)) 16px;
-    animation: slideUp 0.2s ease-out;
-  }
-  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
-  .modal h3 { margin: 0 0 12px; font-size: 18px; }
-  .modal-actions { display: flex; gap: 8px; margin-top: 12px; }
-  .modal-actions button {
-    flex: 1; padding: 14px; font-size: 17px; font-weight: 600;
-    border: none; border-radius: 12px;
-  }
-  .btn-cancel { background: var(--bg); color: var(--text); }
-  .btn-save { background: var(--accent); color: #fff; }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="date-bar">
-    <button class="date-nav" id="prevDay" aria-label="Предыдущий день">‹</button>
-    <div class="date-display" id="dateDisplay">
-      <span id="dateMain">—</span>
-      <span class="sub" id="dateSub">—</span>
-    </div>
-    <button class="date-nav" id="nextDay" aria-label="Следующий день">›</button>
-  </div>
-  <button class="today-btn" id="todayBtn">Сегодня</button>
+  <h1>Журнал работ</h1>
+  <div class="status"><div class="status-dot"></div>Сохранено</div>
 </header>
 
-<main>
-  <button class="add-btn" id="addBtn">+ Добавить заметку</button>
-  <div id="notesList"></div>
-</main>
-
-<!-- Модальное окно добавления/редактирования -->
-<div class="modal-bg hidden" id="modalBg">
-  <div class="modal">
-    <h3 id="modalTitle">Новая заметка</h3>
-    <div class="row">
-      <label>Название КП</label>
-      <input type="text" id="inputKp" placeholder="Введите название КП" autocomplete="off">
+<div class="form-card">
+  <div class="form-title">Новая запись</div>
+  
+  <div class="row">
+    <div>
+      <label>Дата</label>
+      <input type="date" id="inputDate">
     </div>
-    <div class="row">
-      <label>Номер секции</label>
+    <div>
+      <label>Секция</label>
       <select id="inputSection">
-        <option value="">— не выбрано —</option>
+        <option value="">Не выбрано</option>
         <option value="1">1</option>
         <option value="2">2</option>
         <option value="3">3</option>
       </select>
     </div>
-    <div class="row">
+  </div>
+
+  <div class="row">
+    <div>
+      <label>Название КП</label>
+      <input type="text" id="inputKp" placeholder="Введите КП" autocomplete="off">
+    </div>
+  </div>
+
+  <div class="row">
+    <div>
       <label>Вид работ</label>
       <select id="inputWork">
-        <option value="">— не выбрано —</option>
+        <option value="">Не выбрано</option>
         <option>Утилизация ОБ</option>
         <option>Комиссия по передаче КП БП-ЦДНГ</option>
         <option>Комиссия по передаче ШН УОБ-БП</option>
@@ -195,215 +203,134 @@
         <option>Иное</option>
       </select>
     </div>
-    <div class="row">
+  </div>
+
+  <div class="row">
+    <div>
       <label>Примечание</label>
       <textarea id="inputNote" placeholder="Введите примечание"></textarea>
     </div>
-    <div class="modal-actions">
-      <button class="btn-cancel" id="modalCancel">Отмена</button>
-      <button class="btn-save" id="modalSave">Сохранить</button>
-    </div>
   </div>
+
+  <button class="btn-add" id="addBtn">Добавить</button>
 </div>
+
+<div class="notes-header">Записи</div>
+<div class="notes-list" id="notesList"></div>
 
 <script>
 (function() {
   'use strict';
+  const STORAGE_KEY = 'kp_journal_v2';
+  let notes = [];
 
-  const STORAGE_KEY = 'kp_notes_v1';
-  const MONTHS = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-  const WEEKDAYS = ['воскресенье','понедельник','вторник','среда','четверг','пятница','суббота'];
+  const today = new Date();
+  const yyyy = today.getFullYear();
+  const mm = String(today.getMonth() + 1).padStart(2, '0');
+  const dd = String(today.getDate()).padStart(2, '0');
+  document.getElementById('inputDate').value = `${yyyy}-${mm}-${dd}`;
 
-  let currentDate = new Date();
-  let editingId = null;
-
-  function toDateKey(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, '0');
-    const day = String(d.getDate()).padStart(2, '0');
-    return `${y}-${m}-${day}`;
+  function loadNotes() {
+    try {
+      const data = localStorage.getItem(STORAGE_KEY);
+      notes = data ? JSON.parse(data) : [];
+    } catch(e) { notes = []; }
   }
 
-  function loadAll() {
-    try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
-    catch (e) { return {}; }
+  function saveNotes() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+    } catch(e) { alert('Ошибка сохранения'); }
   }
 
-  function saveAll(data) {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); }
-    catch (e) { alert('Не удалось сохранить данные'); }
+  function formatDate(dateStr) {
+    if (!dateStr) return '';
+    const parts = dateStr.split('-');
+    if (parts.length === 3) return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    return dateStr;
   }
 
-  function getNotes(dateKey) {
-    const all = loadAll();
-    return all[dateKey] || [];
-  }
-
-  function setNotes(dateKey, notes) {
-    const all = loadAll();
-    if (notes.length) all[dateKey] = notes;
-    else delete all[dateKey];
-    saveAll(all);
-  }
-
-  function genId() {
-    return Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
-  }
-
-  function renderDate() {
-    const d = currentDate;
-    document.getElementById('dateMain').textContent = `${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
-    document.getElementById('dateSub').textContent = WEEKDAYS[d.getDay()];
-  }
-
-  function esc(s) {
-    return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  }
-
-  function renderNotes() {
-    const key = toDateKey(currentDate);
-    const notes = getNotes(key);
+  function render() {
     const list = document.getElementById('notesList');
-    if (!notes.length) {
-      list.innerHTML = '<div class="empty">На этот день заметок нет.<br>Нажмите «+ Добавить заметку».</div>';
+    if (notes.length === 0) {
+      list.innerHTML = `<div class="empty-state">Записей пока нет. Заполните форму выше и нажмите «Добавить».</div>`;
       return;
     }
-    list.innerHTML = notes.map(n => {
-      const sectionBadge = n.section ? `<span class="note-badge section">Секция ${esc(n.section)}</span>` : '';
-      const workLine = n.work ? `<div class="note-work">${esc(n.work)}</div>` : '';
-      const noteText = n.note ? `<div class="note-text">${esc(n.note)}</div>` : '';
+
+    const sorted = [...notes].sort((a, b) => b.id - a.id);
+
+    list.innerHTML = sorted.map(n => {
+      const dateStr = formatDate(n.date);
+      const sectionStr = n.section ? `Секция ${n.section}` : '';
+      const kpStr = n.kp ? `<b>${esc(n.kp)}</b>` : '';
+      const workStr = n.work ? esc(n.work) : '';
+      const noteStr = n.note ? esc(n.note) : '';
+
+      const parts = [dateStr, sectionStr, kpStr, workStr, noteStr].filter(Boolean);
+      const fullString = parts.join(' <span class="note-sep">|</span> ');
+
       return `
-        <div class="card" data-id="${n.id}">
-          <div class="note-head">
-            <div class="note-title">${esc(n.kp) || 'Без названия'}</div>
-            ${sectionBadge}
+        <div class="note-row">
+          <div class="note-content">
+            ${fullString}
           </div>
-          ${workLine}
-          ${noteText}
-          <div class="note-actions">
-            <button class="btn-text" data-edit="${n.id}">Изменить</button>
-            <button class="btn-text danger" data-del="${n.id}">Удалить</button>
-          </div>
-        </div>`;
+          <button class="btn-del" data-id="${n.id}">×</button>
+        </div>
+      `;
     }).join('');
   }
 
-  function renderAll() {
-    renderDate();
-    renderNotes();
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
   }
 
-  function openModal(note) {
-    editingId = note ? note.id : null;
-    document.getElementById('modalTitle').textContent = note ? 'Редактировать заметку' : 'Новая заметка';
-    document.getElementById('inputKp').value = note ? (note.kp || '') : '';
-    document.getElementById('inputSection').value = note ? (note.section || '') : '';
-    document.getElementById('inputWork').value = note ? (note.work || '') : '';
-    document.getElementById('inputNote').value = note ? (note.note || '') : '';
-    document.getElementById('modalBg').classList.remove('hidden');
-  }
+  document.getElementById('addBtn').addEventListener('click', function() {
+    const date = document.getElementById('inputDate').value;
+    const section = document.getElementById('inputSection').value;
+    const kp = document.getElementById('inputKp').value.trim();
+    const work = document.getElementById('inputWork').value;
+    const note = document.getElementById('inputNote').value.trim();
 
-  function closeModal() {
-    document.getElementById('modalBg').classList.add('hidden');
-    editingId = null;
-  }
-
-  function saveModal() {
-    const key = toDateKey(currentDate);
-    const notes = getNotes(key);
-    const data = {
-      kp: document.getElementById('inputKp').value.trim(),
-      section: document.getElementById('inputSection').value,
-      work: document.getElementById('inputWork').value,
-      note: document.getElementById('inputNote').value.trim()
-    };
-    if (!data.kp && !data.work && !data.note && !data.section) {
-      closeModal();
+    if (!kp && !work && !note) {
+      alert('Заполните хотя бы одно поле.');
       return;
     }
-    if (editingId) {
-      const idx = notes.findIndex(n => n.id === editingId);
-      if (idx >= 0) notes[idx] = Object.assign({}, notes[idx], data);
-    } else {
-      notes.push(Object.assign({ id: genId(), created: Date.now() }, data));
-    }
-    setNotes(key, notes);
-    closeModal();
-    renderNotes();
-  }
 
-  function changeDay(delta) {
-    currentDate = new Date(currentDate.getTime());
-    currentDate.setDate(currentDate.getDate() + delta);
-    renderAll();
-  }
+    const newNote = {
+      id: Date.now(),
+      date: date,
+      section: section,
+      kp: kp,
+      work: work,
+      note: note
+    };
 
-  document.getElementById('prevDay').addEventListener('click', () => changeDay(-1));
-  document.getElementById('nextDay').addEventListener('click', () => changeDay(1));
-  document.getElementById('todayBtn').addEventListener('click', () => {
-    currentDate = new Date();
-    renderAll();
+    notes.push(newNote);
+    saveNotes();
+    render();
+
+    document.getElementById('inputKp').value = '';
+    document.getElementById('inputWork').value = '';
+    document.getElementById('inputNote').value = '';
+    document.getElementById('inputSection').value = '';
   });
-  document.getElementById('dateDisplay').addEventListener('click', () => {
-    const inp = document.createElement('input');
-    inp.type = 'date';
-    inp.value = toDateKey(currentDate);
-    inp.style.position = 'absolute';
-    inp.style.opacity = '0';
-    document.body.appendChild(inp);
-    inp.addEventListener('change', () => {
-      if (inp.value) {
-        const parts = inp.value.split('-');
-        currentDate = new Date(+parts[0], +parts[1] - 1, +parts[2]);
-        renderAll();
+
+  document.getElementById('notesList').addEventListener('click', function(e) {
+    if (e.target.classList.contains('btn-del')) {
+      const id = Number(e.target.getAttribute('data-id'));
+      if (confirm('Удалить эту запись?')) {
+        notes = notes.filter(n => n.id !== id);
+        saveNotes();
+        render();
       }
-      inp.remove();
-    });
-    inp.showPicker ? inp.showPicker() : inp.click();
-    setTimeout(() => { if (document.body.contains(inp)) inp.click(); }, 50);
-  });
-
-  document.getElementById('addBtn').addEventListener('click', () => openModal(null));
-  document.getElementById('modalCancel').addEventListener('click', closeModal);
-  document.getElementById('modalSave').addEventListener('click', saveModal);
-  document.getElementById('modalBg').addEventListener('click', (e) => {
-    if (e.target.id === 'modalBg') closeModal();
-  });
-
-  document.getElementById('notesList').addEventListener('click', (e) => {
-    const editId = e.target.getAttribute('data-edit');
-    const delId = e.target.getAttribute('data-del');
-    if (editId) {
-      const notes = getNotes(toDateKey(currentDate));
-      const note = notes.find(n => n.id === editId);
-      if (note) openModal(note);
-    }
-    if (delId) {
-      if (!confirm('Удалить эту заметку?')) return;
-      const key = toDateKey(currentDate);
-      const notes = getNotes(key).filter(n => n.id !== delId);
-      setNotes(key, notes);
-      renderNotes();
     }
   });
 
-  let touchStartX = 0, touchStartY = 0;
-  document.addEventListener('touchstart', (e) => {
-    if (e.target.closest('.modal, input, select, textarea')) return;
-    touchStartX = e.touches[0].clientX;
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-  document.addEventListener('touchend', (e) => {
-    if (!touchStartX) return;
-    const dx = e.changedTouches[0].clientX - touchStartX;
-    const dy = e.changedTouches[0].clientY - touchStartY;
-    touchStartX = 0;
-    if (Math.abs(dx) > 80 && Math.abs(dx) > Math.abs(dy) * 2) {
-      changeDay(dx < 0 ? 1 : -1);
-    }
-  }, { passive: true });
+  loadNotes();
+  render();
 
-  renderAll();
   if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
