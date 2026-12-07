@@ -35,7 +35,6 @@
     color: var(--text);
     display: flex;
     flex-direction: column;
-    /* Учитываем вырез экрана */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     font-size: 16px;
@@ -43,16 +42,19 @@
 
   /* Шапка */
   .app-header {
-    /* УВЕЛИЧИЛИ ОТСТУП СВЕРХУ, чтобы не наезжало на часы */
-    padding: 24px 12px 10px 12px; 
+    /* ЖЕСТКИЙ ОТСТУП СВЕРХУ 50px, чтобы обойти часы iPhone */
+    padding: 50px 12px 8px 12px; 
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-shrink: 0;
   }
-  h1 { font-size: 20px; margin: 0; font-weight: 700; color: var(--text); }
-  .status { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--muted); }
-  .status-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  
+  /* УМЕНЬШИЛИ ШРИФТ ЗАГОЛОВКА */
+  h1 { font-size: 16px; margin: 0; font-weight: 700; color: var(--text); }
+  
+  .status { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); }
+  .status-dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
 
   /* ВЕРХНИЙ БЛОК (Форма) */
   .top-half {
