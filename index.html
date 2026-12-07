@@ -26,7 +26,7 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow: hidden;
+    overflow: hidden; /* Отключаем прокрутку всей страницы */
   }
   
   body {
@@ -35,6 +35,7 @@
     color: var(--text);
     display: flex;
     flex-direction: column;
+    /* Безопасные зоны для iPhone (вырез и полоска снизу) */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     font-size: 16px;
@@ -42,7 +43,7 @@
 
   /* Шапка */
   .app-header {
-    padding: 10px 16px 5px 16px;
+    padding: 8px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -52,24 +53,20 @@
   .status { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
   .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
 
-  /* ВЕРХНЯЯ ПОЛОВИНА (Форма) - Чуть больше половины, чтобы влезло всё */
+  /* Блок с формой (Верхняя часть) */
   .top-half {
-    height: 54vh; /* Увеличили до 54%, чтобы всё поместилось без прокрутки */
-    display: flex;
-    flex-direction: column;
-    padding: 0 12px 8px 12px;
-    flex-shrink: 0;
+    /* Убрали жесткие 50/54%, теперь он занимает ровно столько, сколько нужно */
+    padding: 0 12px 10px 12px;
+    flex-shrink: 0; 
   }
   
   .form-card {
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 10px 12px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    height: 100%;
-    /* Убрали overflow-y: auto, теперь прокрутки нет */
   }
   
   .form-title {
@@ -77,13 +74,13 @@
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-weight: 600;
   }
   .row {
     display: flex;
     gap: 8px;
-    margin-bottom: 6px; /* Уменьшили отступы между полями */
+    margin-bottom: 8px;
   }
   .row > div { flex: 1; }
   
@@ -93,17 +90,19 @@
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 2px;
+    margin-bottom: 4px;
     font-weight: 600;
   }
+  
+  /* Уменьшили поля, чтобы форма стала компактной */
   input, select, textarea {
     width: 100%;
-    padding: 6px 8px; /* Сделали поля компактнее */
+    padding: 8px 10px;
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
-    font-size: 14px; /* Чуть уменьшили шрифт полей */
+    font-size: 14px;
     font-family: inherit;
     -webkit-appearance: none;
     appearance: none;
@@ -114,7 +113,7 @@
     background-position: right 10px center;
     padding-right: 30px;
   }
-  textarea { resize: none; min-height: 40px; }
+  textarea { resize: none; min-height: 44px; }
   
   .btn-add {
     width: 100%;
@@ -125,35 +124,36 @@
     border-radius: 6px;
     font-size: 15px;
     font-weight: 700;
-    margin-top: auto; 
+    margin-top: 4px;
     cursor: pointer;
   }
   .btn-add:active { background: var(--accent-hover); }
 
-  /* НИЖНЯЯ ПОЛОВИНА (Записи) - Занимает остаток места */
+  /* Блок с записями (Нижняя часть) */
   .bottom-half {
-    flex: 1;
+    flex: 1; /* Занимает ВСЁ оставшееся место */
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border-top: 1px solid var(--border);
-    padding: 8px 12px 0 12px;
+    padding: 10px 12px 0 12px;
   }
   .notes-header {
     font-size: 11px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
     font-weight: 600;
     flex-shrink: 0;
   }
   
+  /* Прокрутка остается ТОЛЬКО здесь, в списке записей */
   .notes-list {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    overflow-y: auto; /* Прокрутка остается только здесь, для записей */
+    overflow-y: auto;
     padding-bottom: 20px;
   }
   
@@ -161,27 +161,27 @@
     background: var(--surface);
     border: 1px dashed var(--border);
     border-radius: 8px;
-    padding: 8px 10px;
+    padding: 10px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
-    font-size: 13px;
+    font-size: 14px;
   }
   .note-content {
     flex: 1;
-    line-height: 1.3;
+    line-height: 1.4;
     word-break: break-word;
   }
   
   .note-date { color: var(--accent); font-weight: 600; }
-  .note-sep { color: var(--muted); margin: 0 4px; font-size: 11px; }
+  .note-sep { color: var(--muted); margin: 0 6px; font-size: 12px; }
   
   .note-desc {
     display: block;
     color: var(--muted);
-    font-size: 12px;
-    margin-top: 3px;
+    font-size: 13px;
+    margin-top: 4px;
     white-space: pre-wrap;
   }
   
@@ -190,7 +190,7 @@
     border: none;
     color: var(--danger);
     font-size: 20px;
-    padding: 0 2px;
+    padding: 0 4px;
     cursor: pointer;
     line-height: 1;
     flex-shrink: 0;
@@ -198,10 +198,10 @@
   .empty-state {
     text-align: center;
     color: var(--muted);
-    padding: 15px;
+    padding: 20px;
     border: 1px dashed var(--border);
     border-radius: 8px;
-    font-size: 13px;
+    font-size: 14px;
   }
 </style>
 </head>
@@ -212,7 +212,7 @@
   <div class="status"><div class="status-dot"></div>Сохранено</div>
 </header>
 
-<!-- ВЕРХНЯЯ ПОЛОВИНА -->
+<!-- Форма ввода -->
 <div class="top-half">
   <div class="form-card">
     <div class="form-title">Новая запись</div>
@@ -267,7 +267,7 @@
   </div>
 </div>
 
-<!-- НИЖНЯЯ ПОЛОВИНА -->
+<!-- Список записей -->
 <div class="bottom-half">
   <div class="notes-header">Записи</div>
   <div class="notes-list" id="notesList"></div>
@@ -279,6 +279,7 @@
   const STORAGE_KEY = 'kp_journal_v2';
   let notes = [];
 
+  // Текущая дата
   const today = new Date();
   const yyyy = today.getFullYear();
   const mm = String(today.getMonth() + 1).padStart(2, '0');
