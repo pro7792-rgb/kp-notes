@@ -35,7 +35,6 @@
     color: var(--text);
     display: flex;
     flex-direction: column;
-    /* Учитываем вырез экрана iPhone */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     font-size: 16px;
@@ -43,7 +42,7 @@
 
   /* Шапка */
   .app-header {
-    padding: 10px 16px;
+    padding: 10px 16px 5px 16px;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -53,12 +52,12 @@
   .status { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
   .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
 
-  /* ВЕРХНЯЯ ПОЛОВИНА (Форма) - РОВНО 50% */
+  /* ВЕРХНЯЯ ПОЛОВИНА (Форма) - Чуть больше половины, чтобы влезло всё */
   .top-half {
-    height: 50vh;
+    height: 54vh; /* Увеличили до 54%, чтобы всё поместилось без прокрутки */
     display: flex;
     flex-direction: column;
-    padding: 0 16px 10px 16px;
+    padding: 0 12px 8px 12px;
     flex-shrink: 0;
   }
   
@@ -66,45 +65,45 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 10px 12px;
     display: flex;
     flex-direction: column;
     height: 100%;
-    overflow-y: auto; /* Если форма не влезет в 50%, она будет прокручиваться */
+    /* Убрали overflow-y: auto, теперь прокрутки нет */
   }
   
   .form-title {
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-weight: 600;
   }
   .row {
     display: flex;
-    gap: 10px;
-    margin-bottom: 8px;
+    gap: 8px;
+    margin-bottom: 6px; /* Уменьшили отступы между полями */
   }
   .row > div { flex: 1; }
   
   label {
     display: block;
-    font-size: 11px;
+    font-size: 10px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 4px;
+    margin-bottom: 2px;
     font-weight: 600;
   }
   input, select, textarea {
     width: 100%;
-    padding: 8px 10px;
+    padding: 6px 8px; /* Сделали поля компактнее */
     background: var(--bg);
     border: 1px solid var(--border);
     border-radius: 6px;
     color: var(--text);
-    font-size: 15px;
+    font-size: 14px; /* Чуть уменьшили шрифт полей */
     font-family: inherit;
     -webkit-appearance: none;
     appearance: none;
@@ -115,37 +114,37 @@
     background-position: right 10px center;
     padding-right: 30px;
   }
-  textarea { resize: none; min-height: 50px; }
+  textarea { resize: none; min-height: 40px; }
   
   .btn-add {
     width: 100%;
-    padding: 12px;
+    padding: 10px;
     background: var(--accent);
     color: #000;
     border: none;
     border-radius: 6px;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    margin-top: auto; /* Прижимает кнопку к низу формы */
+    margin-top: auto; 
     cursor: pointer;
   }
   .btn-add:active { background: var(--accent-hover); }
 
-  /* НИЖНЯЯ ПОЛОВИНА (Записи) - ОСТАЛЬНОЕ МЕСТО */
+  /* НИЖНЯЯ ПОЛОВИНА (Записи) - Занимает остаток места */
   .bottom-half {
     flex: 1;
     display: flex;
     flex-direction: column;
     overflow: hidden;
     border-top: 1px solid var(--border);
-    padding: 10px 16px 0 16px;
+    padding: 8px 12px 0 12px;
   }
   .notes-header {
-    font-size: 12px;
+    font-size: 11px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
     font-weight: 600;
     flex-shrink: 0;
   }
@@ -153,8 +152,8 @@
   .notes-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    overflow-y: auto;
+    gap: 6px;
+    overflow-y: auto; /* Прокрутка остается только здесь, для записей */
     padding-bottom: 20px;
   }
   
@@ -162,27 +161,27 @@
     background: var(--surface);
     border: 1px dashed var(--border);
     border-radius: 8px;
-    padding: 10px;
+    padding: 8px 10px;
     display: flex;
     align-items: flex-start;
     justify-content: space-between;
     gap: 8px;
-    font-size: 14px;
+    font-size: 13px;
   }
   .note-content {
     flex: 1;
-    line-height: 1.4;
+    line-height: 1.3;
     word-break: break-word;
   }
   
   .note-date { color: var(--accent); font-weight: 600; }
-  .note-sep { color: var(--muted); margin: 0 6px; font-size: 12px; }
+  .note-sep { color: var(--muted); margin: 0 4px; font-size: 11px; }
   
   .note-desc {
     display: block;
     color: var(--muted);
-    font-size: 13px;
-    margin-top: 4px;
+    font-size: 12px;
+    margin-top: 3px;
     white-space: pre-wrap;
   }
   
@@ -191,7 +190,7 @@
     border: none;
     color: var(--danger);
     font-size: 20px;
-    padding: 0 4px;
+    padding: 0 2px;
     cursor: pointer;
     line-height: 1;
     flex-shrink: 0;
@@ -199,10 +198,10 @@
   .empty-state {
     text-align: center;
     color: var(--muted);
-    padding: 20px;
+    padding: 15px;
     border: 1px dashed var(--border);
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 13px;
   }
 </style>
 </head>
@@ -213,7 +212,7 @@
   <div class="status"><div class="status-dot"></div>Сохранено</div>
 </header>
 
-<!-- ВЕРХНЯЯ ПОЛОВИНА (Ровно 50% высоты экрана) -->
+<!-- ВЕРХНЯЯ ПОЛОВИНА -->
 <div class="top-half">
   <div class="form-card">
     <div class="form-title">Новая запись</div>
@@ -268,7 +267,7 @@
   </div>
 </div>
 
-<!-- НИЖНЯЯ ПОЛОВИНА (Записи) -->
+<!-- НИЖНЯЯ ПОЛОВИНА -->
 <div class="bottom-half">
   <div class="notes-header">Записи</div>
   <div class="notes-list" id="notesList"></div>
@@ -280,7 +279,6 @@
   const STORAGE_KEY = 'kp_journal_v2';
   let notes = [];
 
-  // Установка сегодняшней даты по умолчанию
   const today = new Date();
   const yyyy = today.getFullYear();
   const mm = String(today.getMonth() + 1).padStart(2, '0');
@@ -314,7 +312,6 @@
       return;
     }
 
-    // Сортировка по дате (сначала новые)
     const sorted = [...notes].sort((a, b) => {
       if (a.date !== b.date) return b.date.localeCompare(a.date);
       return b.id - a.id;
@@ -368,7 +365,6 @@
     saveNotes();
     render();
 
-    // Очистка полей
     document.getElementById('inputKp').value = '';
     document.getElementById('inputWork').value = '';
     document.getElementById('inputNote').value = '';
