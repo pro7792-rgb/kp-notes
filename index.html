@@ -26,7 +26,7 @@
     height: 100%;
     margin: 0;
     padding: 0;
-    overflow: hidden; /* Отключаем прокрутку всей страницы */
+    overflow: hidden; 
   }
   
   body {
@@ -35,7 +35,6 @@
     color: var(--text);
     display: flex;
     flex-direction: column;
-    /* Безопасные зоны для iPhone (вырез и полоска снизу) */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     font-size: 16px;
@@ -53,9 +52,9 @@
   .status { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
   .status-dot { width: 8px; height: 8px; background: var(--accent); border-radius: 50%; }
 
-  /* Блок с формой (Верхняя часть) */
+  /* ВЕРХНИЙ БЛОК (Форма) - Увеличиваем до 75% высоты экрана */
   .top-half {
-    /* Убрали жесткие 50/54%, теперь он занимает ровно столько, сколько нужно */
+    height: 75vh; /* Подняли блок */
     padding: 0 12px 10px 12px;
     flex-shrink: 0; 
   }
@@ -64,45 +63,46 @@
     background: var(--surface);
     border: 1px solid var(--border);
     border-radius: 12px;
-    padding: 12px;
+    padding: 14px;
     display: flex;
     flex-direction: column;
+    height: 100%; /* Форма растягивается на все 75% */
   }
   
   .form-title {
-    font-size: 11px;
+    font-size: 12px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     font-weight: 600;
   }
   .row {
     display: flex;
-    gap: 8px;
-    margin-bottom: 8px;
+    gap: 10px;
+    margin-bottom: 10px;
   }
   .row > div { flex: 1; }
   
   label {
     display: block;
-    font-size: 10px;
+    font-size: 11px;
     text-transform: uppercase;
     color: var(--muted);
     letter-spacing: 0.5px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
     font-weight: 600;
   }
   
-  /* Уменьшили поля, чтобы форма стала компактной */
+  /* Увеличили поля, чтобы заполнить пространство */
   input, select, textarea {
     width: 100%;
-    padding: 8px 10px;
+    padding: 12px 10px; 
     background: var(--bg);
     border: 1px solid var(--border);
-    border-radius: 6px;
+    border-radius: 8px;
     color: var(--text);
-    font-size: 14px;
+    font-size: 15px;
     font-family: inherit;
     -webkit-appearance: none;
     appearance: none;
@@ -113,25 +113,31 @@
     background-position: right 10px center;
     padding-right: 30px;
   }
-  textarea { resize: none; min-height: 44px; }
+  
+  /* Текстовое поле тянется вниз, заполняя пустоту */
+  textarea { 
+    resize: none; 
+    flex: 1; /* Растягиваем textarea */
+    min-height: 80px;
+  }
   
   .btn-add {
     width: 100%;
-    padding: 10px;
+    padding: 14px;
     background: var(--accent);
     color: #000;
     border: none;
-    border-radius: 6px;
-    font-size: 15px;
+    border-radius: 8px;
+    font-size: 16px;
     font-weight: 700;
-    margin-top: 4px;
+    margin-top: 10px;
     cursor: pointer;
   }
   .btn-add:active { background: var(--accent-hover); }
 
-  /* Блок с записями (Нижняя часть) */
+  /* НИЖНИЙ БЛОК (Записи) - Остальные 25% */
   .bottom-half {
-    flex: 1; /* Занимает ВСЁ оставшееся место */
+    flex: 1; 
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -148,7 +154,6 @@
     flex-shrink: 0;
   }
   
-  /* Прокрутка остается ТОЛЬКО здесь, в списке записей */
   .notes-list {
     display: flex;
     flex-direction: column;
@@ -198,10 +203,10 @@
   .empty-state {
     text-align: center;
     color: var(--muted);
-    padding: 20px;
+    padding: 15px;
     border: 1px dashed var(--border);
     border-radius: 8px;
-    font-size: 14px;
+    font-size: 13px;
   }
 </style>
 </head>
@@ -212,7 +217,7 @@
   <div class="status"><div class="status-dot"></div>Сохранено</div>
 </header>
 
-<!-- Форма ввода -->
+<!-- ВЕРХНЯЯ ЧАСТЬ (Форма, 75% экрана) -->
 <div class="top-half">
   <div class="form-card">
     <div class="form-title">Новая запись</div>
@@ -256,8 +261,8 @@
       </div>
     </div>
 
-    <div class="row">
-      <div>
+    <div class="row" style="flex: 1; display: flex; flex-direction: column;">
+      <div style="display: flex; flex-direction: column; height: 100%;">
         <label>Примечание</label>
         <textarea id="inputNote" placeholder="Введите примечание"></textarea>
       </div>
@@ -267,7 +272,7 @@
   </div>
 </div>
 
-<!-- Список записей -->
+<!-- НИЖНЯЯ ЧАСТЬ (Записи, 25% экрана) -->
 <div class="bottom-half">
   <div class="notes-header">Записи</div>
   <div class="notes-list" id="notesList"></div>
@@ -279,7 +284,6 @@
   const STORAGE_KEY = 'kp_journal_v2';
   let notes = [];
 
-  // Текущая дата
   const today = new Date();
   const yyyy = today.getFullYear();
   const mm = String(today.getMonth() + 1).padStart(2, '0');
