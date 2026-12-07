@@ -35,7 +35,6 @@
     color: var(--text);
     display: flex;
     flex-direction: column;
-    /* Оставляем системные отступы */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     font-size: 16px;
@@ -43,16 +42,13 @@
 
   /* Шапка */
   .app-header {
-    /* УВЕЛИЧИЛИ ОТСТУП ДО 70px, чтобы гарантированно уйти от часов */
     padding: 70px 12px 10px 12px; 
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-shrink: 0;
   }
-  
   h1 { font-size: 16px; margin: 0; font-weight: 700; color: var(--text); }
-  
   .status { display: flex; align-items: center; gap: 4px; font-size: 10px; color: var(--muted); }
   .status-dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; }
 
@@ -167,7 +163,54 @@
   body.form-hidden .btn-show-form {
     display: block;
   }
+
+  /* --- СТИЛИ ДЛЯ ПОИСКА --- */
+  .search-container {
+    position: relative;
+    margin-bottom: 8px;
+    flex-shrink: 0;
+  }
+  .search-input {
+    width: 100%;
+    height: 36px;
+    padding: 0 30px 0 30px; /* Отступы для иконок */
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    color: var(--text);
+  }
+  .search-icon {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    opacity: 0.5;
+  }
+  .search-clear {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    display: none;
+  }
   
+  /* --- ПОДСВЕТКА СОВПАДЕНИЙ --- */
+  mark {
+    background: var(--accent);
+    color: #000;
+    font-weight: 700;
+    border-radius: 3px;
+    padding: 0 2px;
+  }
+
   .notes-list {
     display: flex;
     flex-direction: column;
@@ -290,6 +333,14 @@
     <div class="notes-header">Записи</div>
     <button class="btn-show-form" id="showFormBtn">+ Новая запись</button>
   </div>
+  
+  <!-- СТРОКА ПОИСКА -->
+  <div class="search-container">
+    <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+    <input type="text" class="search-input" id="searchInput" placeholder="Поиск по дате, КП или тексту...">
+    <button class="search-clear" id="searchClear">✕</button>
+  </div>
+
   <div class="notes-list" id="notesList"></div>
 </div>
 
@@ -298,6 +349,7 @@
   'use strict';
   const STORAGE_KEY = 'kp_journal_v2';
   let notes = [];
+  let searchQuery = '';
 
   const today = new Date();
   const yyyy = today.getFullYear();
@@ -325,24 +377,66 @@
     return dateStr;
   }
 
+  // Функция для экранирования HTML
+  function esc(str) {
+    return String(str || '').replace(/[&<>"']/g, function(c) {
+      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+    });
+  }
+
+  // Функция для подсветки совпадений (выделяет запрос тегом <mark>)
+  function highlight(text, query) {
+    if (!query) return text;
+    // Экранируем спецсимволы для регулярного выражения
+    const safeQuery = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const regex = new RegExp(`(${safeQuery})`, 'gi');
+    return text.replace(regex, '<mark>$1</mark>');
+  }
+
   function render() {
     const list = document.getElementById('notesList');
-    if (notes.length === 0) {
-      list.innerHTML = `<div class="empty-state">Записей пока нет.</div>`;
+    
+    // 1. Сначала фильтруем записи
+    let filtered = notes;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      filtered = notes.filter(n => {
+        const dateStr = formatDate(n.date).toLowerCase();
+        const kp = (n.kp || '').toLowerCase();
+        const work = (n.work || '').toLowerCase();
+        const note = (n.note || '').toLowerCase();
+        const section = (n.section || '').toLowerCase();
+        
+        return dateStr.includes(q) || kp.includes(q) || work.includes(q) || note.includes(q) || section.includes(q);
+      });
+    }
+
+    // 2. Проверяем, есть ли записи
+    if (filtered.length === 0) {
+      list.innerHTML = `<div class="empty-state">Ничего не найдено по запросу "${esc(searchQuery)}".</div>`;
       return;
     }
 
-    const sorted = [...notes].sort((a, b) => {
+    // 3. Сортируем
+    const sorted = [...filtered].sort((a, b) => {
       if (a.date !== b.date) return b.date.localeCompare(a.date);
       return b.id - a.id;
     });
 
+    // 4. Отрисовываем с подсветкой
     list.innerHTML = sorted.map(n => {
-      const dateStr = formatDate(n.date);
-      const sectionStr = n.section ? `Секция ${n.section}` : '';
-      const kpStr = n.kp ? `<b>${esc(n.kp)}</b>` : '';
-      const workStr = n.work ? esc(n.work) : '';
-      const noteStr = n.note ? `<span class="note-desc">${esc(n.note)}</span>` : '';
+      const rawDate = formatDate(n.date);
+      const rawSection = n.section ? `Секция ${n.section}` : '';
+      const rawKp = n.kp || '';
+      const rawWork = n.work || '';
+      const rawNote = n.note || '';
+
+      // Применяем подсветку к каждому элементу
+      const dateStr = highlight(rawDate, searchQuery);
+      const sectionStr = highlight(rawSection, searchQuery);
+      const kpStr = rawKp ? `<b>${highlight(rawKp, searchQuery)}</b>` : '';
+      const workStr = highlight(rawWork, searchQuery);
+      const noteStr = rawNote ? `<span class="note-desc">${highlight(rawNote, searchQuery)}</span>` : '';
 
       const mainParts = [dateStr, sectionStr, kpStr, workStr].filter(Boolean);
       const mainString = mainParts.join(' <span class="note-sep">|</span> ');
@@ -357,12 +451,6 @@
         </div>
       `;
     }).join('');
-  }
-
-  function esc(str) {
-    return String(str || '').replace(/[&<>"']/g, function(c) {
-      return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-    });
   }
 
   // --- СКРЫТИЕ / ПОКАЗ ФОРМЫ ---
@@ -381,6 +469,25 @@
   }
 
   showFormBtn.addEventListener('click', showForm);
+
+  // --- ПОИСК ---
+  const searchInput = document.getElementById('searchInput');
+  const searchClear = document.getElementById('searchClear');
+
+  searchInput.addEventListener('input', function(e) {
+    searchQuery = e.target.value.trim();
+    // Показываем или скрываем кнопку очистки
+    searchClear.style.display = searchQuery ? 'block' : 'none';
+    render();
+  });
+
+  searchClear.addEventListener('click', function() {
+    searchInput.value = '';
+    searchQuery = '';
+    searchClear.style.display = 'none';
+    render();
+    searchInput.focus();
+  });
 
   // --- ДОБАВЛЕНИЕ ЗАПИСИ ---
   document.getElementById('addBtn').addEventListener('click', function() {
@@ -409,7 +516,7 @@
     document.getElementById('inputSection').value = '';
   });
 
-  // --- СПИСОК ЗАПИСЕЙ ---
+  // --- СПИСОК ЗАПИСЕЙ (Клики) ---
   document.getElementById('notesList').addEventListener('click', function(e) {
     if (e.target.classList.contains('btn-del')) {
       e.stopPropagation(); 
